@@ -230,6 +230,7 @@ DeerFlow 支持从即时通讯应用接收任务。只要配置完成，对应�
 | Telegram | Bot API（long-polling） | 简单 |
 | Slack | Socket Mode | 中等 |
 | Feishu / Lark | WebSocket | 中等 |
+| DingTalk / 钉钉 | Stream Push（WebSocket） | 中等 |
 
 **`config.yaml` 中的配置示例：**
 
@@ -254,6 +255,12 @@ channels:
     enabled: true
     app_id: $FEISHU_APP_ID
     app_secret: $FEISHU_APP_SECRET
+
+  dingtalk:
+    enabled: true
+    app_key: $DINGTALK_APP_KEY       # 钉钉开放平台 AppKey
+    app_secret: $DINGTALK_APP_SECRET # 钉钉开放平台 AppSecret
+    allowed_users: []                # 留空表示允许所有人
 
   slack:
     enabled: true
@@ -294,6 +301,10 @@ SLACK_APP_TOKEN=xapp-...
 # Feishu / Lark
 FEISHU_APP_ID=cli_xxxx
 FEISHU_APP_SECRET=your_app_secret
+
+# DingTalk / 钉钉
+DINGTALK_APP_KEY=your_app_key
+DINGTALK_APP_SECRET=your_app_secret
 ```
 
 **Telegram 配置**
@@ -315,6 +326,14 @@ FEISHU_APP_SECRET=your_app_secret
 2. 添加权限：`im:message`、`im:message.p2p_msg:readonly`、`im:resource`。
 3. 在 **事件订阅** 中订阅 `im.message.receive_v1`，连接方式选择 **长连接**。
 4. 复制 App ID 和 App Secret，在 `.env` 中设置 `FEISHU_APP_ID` 和 `FEISHU_APP_SECRET`，并在 `config.yaml` 中启用该渠道。
+
+**DingTalk / 钉钉 配置**
+
+1. 在 [钉钉开放平台](https://open.dingtalk.com/) 创建应用，并启用 **机器人** 能力。
+2. 添加权限：`im:message`、`im:message.p2p_msg:readonly`、`im:chat:readonly`。
+3. 启用 **Stream Push** 模式接收消息（无需公网 IP）。
+4. 订阅消息事件：`im.message.receive_v1`。
+5. 复制 AppKey 和 AppSecret，在 `.env` 中设置 `DINGTALK_APP_KEY` 和 `DINGTALK_APP_SECRET`，并在 `config.yaml` 中启用该渠道。
 
 **命令**
 
